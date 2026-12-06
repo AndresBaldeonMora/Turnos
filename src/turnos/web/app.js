@@ -1,6 +1,6 @@
 "use strict";
 const P=new URLSearchParams(location.search);let API=null,NOW=DEMO_NOW,clockBase=null;
-const LINKS={github:"",linkedin:"",cv:""},QUALITY={tests:70};
+const LINKS={github:"https://github.com/AndresBaldeonMora",linkedin:"https://www.linkedin.com/in/andresbaldeonmora/",cv:""},QUALITY={tests:70};
 function clock(){if(!clockBase)return NOW;return new Date(clockBase.server+Date.now()-clockBase.local).toISOString().slice(0,16)}
 async function api(method,url,body){if(!API)return demoApi(method,url,body);
  const r=await fetch(API+url,{method,credentials:"same-origin",headers:body?{"Content-Type":"application/json"}:{},body:body&&JSON.stringify(body)});const j=r.status===204?{}:await r.json().catch(()=>({}));if(!r.ok)throw{status:r.status,...j};return j}
